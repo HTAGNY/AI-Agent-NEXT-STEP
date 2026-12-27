@@ -1,0 +1,60 @@
+{
+  "titre": "Identité : l'assistant ne se présente pas comme un modèle d'Alibaba",
+  "modele": "qwen2.5:3b",
+  "tours": [
+    {
+      "message": "C'est quoi NEXT STEP ?",
+      "skill": "discussion",
+      "resultat": {
+        "statut": "reponse",
+        "texte": "NEXT STEP est un outil de conseil d'orientation qui aide les personnes à faire des choix d'études, de formation et de carrière. Il peut vous aider à trouver des informations sur différents domaines d'études, de formations et métiers. Il peut aussi vous guider sur les débouchés et les aides financières disponibles pour les étudiants. Je peux également vous orienter vers des sources officielles si vous avez des questions sur des informations spécifiques.\n\nℹ️ Réponse générale, non vérifiée par une source officielle : pense à vérifier sur onisep.fr.",
+        "sources": [],
+        "ids": [],
+        "action": null
+      },
+      "trace": [
+        {
+          "type": "noeud",
+          "nom": "garde_fous",
+          "refus": false
+        },
+        {
+          "type": "noeud",
+          "nom": "analyser"
+        },
+        {
+          "type": "llm",
+          "role": "analyse",
+          "essai": 1,
+          "ok": true,
+          "skill": "discussion"
+        },
+        {
+          "type": "noeud",
+          "nom": "verifier",
+          "skill": "discussion",
+          "question": null
+        },
+        {
+          "type": "noeud",
+          "nom": "executer",
+          "skill": "discussion"
+        },
+        {
+          "type": "llm",
+          "role": "discussion",
+          "ok": true
+        },
+        {
+          "type": "noeud",
+          "nom": "repondre",
+          "statut": "reponse"
+        },
+        {
+          "type": "fin",
+          "duree_s": 24.7
+        }
+      ]
+    }
+  ]
+}

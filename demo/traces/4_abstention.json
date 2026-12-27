@@ -1,0 +1,70 @@
+{
+  "titre": "Information absente : l'assistant s'abstient",
+  "modele": "qwen2.5:3b",
+  "tours": [
+    {
+      "message": "Quelle aide pour financer mes vacances en Thaïlande ?",
+      "skill": "aides",
+      "resultat": {
+        "statut": "abstention",
+        "texte": "Je n'ai pas d'information fiable sur ce sujet (thailande, vacances) dans mes fiches officielles. Je préfère ne pas inventer : consulte service-public.fr ou le Crous de ton académie.",
+        "sources": [],
+        "ids": [],
+        "action": null
+      },
+      "trace": [
+        {
+          "type": "noeud",
+          "nom": "garde_fous",
+          "refus": false
+        },
+        {
+          "type": "noeud",
+          "nom": "analyser"
+        },
+        {
+          "type": "llm",
+          "role": "analyse",
+          "essai": 1,
+          "ok": true,
+          "skill": "aides"
+        },
+        {
+          "type": "decision",
+          "nom": "contexte_extrait_du_message",
+          "champs": [
+            "centres_interet"
+          ]
+        },
+        {
+          "type": "noeud",
+          "nom": "verifier",
+          "skill": "aides",
+          "question": null
+        },
+        {
+          "type": "noeud",
+          "nom": "executer",
+          "skill": "aides"
+        },
+        {
+          "type": "decision",
+          "nom": "abstention_mots_inconnus",
+          "mots": [
+            "thailande",
+            "vacances"
+          ]
+        },
+        {
+          "type": "noeud",
+          "nom": "repondre",
+          "statut": "abstention"
+        },
+        {
+          "type": "fin",
+          "duree_s": 15.11
+        }
+      ]
+    }
+  ]
+}

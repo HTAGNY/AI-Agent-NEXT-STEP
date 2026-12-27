@@ -55,8 +55,18 @@ ollama pull qwen2.5:3b
 python evaluation/run_evaluation.py --split test      # harness vs prompt seul vs pipeline figé
 python evaluation/run_evaluation.py --split dev
 ```
-Les résultats sont écrits dans `evaluation/results/` (`metrics.json`, `report.md`, sorties brutes).
+Chaque campagne est écrite dans `evaluation/results/run_<date>/` (`metrics.json`, `report.md`, sorties brutes).
+À la racine de `evaluation/results/` se trouvent les résultats finaux : Qwen 2.5 3B, 20 scénarios de test, 26/12/2026. L'ancienne campagne Gemma 3 4B est conservée dans `run_20261223_gemma3_4b/`.
 L'option `--simule` sert uniquement à vérifier le script : ses chiffres n'ont aucune valeur expérimentale.
+
+## Notebook et démo hors ligne
+Le notebook d'évaluation est dans `notebooks/`. Il demande Ollama, ainsi que `pip install pandas matplotlib notebook`.
+
+La démo hors ligne rejoue des réponses enregistrées du modèle, sans Ollama. Le reste du harness s'exécute pour de vrai :
+```powershell
+python demo/rejeu.py                        # tous les scénarios
+python demo/rejeu.py 1_reussite --traces    # un scénario avec sa trace
+```
 
 ## Configuration
 Les paramètres du modèle se règlent par variables d'environnement, décrites dans `.env.example`.

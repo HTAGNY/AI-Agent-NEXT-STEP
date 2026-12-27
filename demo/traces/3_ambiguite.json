@@ -1,0 +1,125 @@
+{
+  "titre": "Demande ambiguë, puis changement de sujet",
+  "modele": "qwen2.5:3b",
+  "tours": [
+    {
+      "message": "Je cherche une formation",
+      "skill": "formations",
+      "resultat": {
+        "statut": "clarification",
+        "texte": "Quel domaine t'intéresse ? (informatique, droit, santé, commerce, RH...)",
+        "sources": [],
+        "ids": [],
+        "action": null
+      },
+      "trace": [
+        {
+          "type": "noeud",
+          "nom": "garde_fous",
+          "refus": false
+        },
+        {
+          "type": "noeud",
+          "nom": "analyser"
+        },
+        {
+          "type": "llm",
+          "role": "analyse",
+          "essai": 1,
+          "ok": true,
+          "skill": "formations"
+        },
+        {
+          "type": "noeud",
+          "nom": "verifier",
+          "skill": "formations",
+          "question": "Quel domaine t'intéresse ? (informatique, droit, santé, commerce, RH...)"
+        },
+        {
+          "type": "noeud",
+          "nom": "repondre",
+          "statut": "clarification"
+        },
+        {
+          "type": "fin",
+          "duree_s": 8.29
+        }
+      ]
+    },
+    {
+      "message": "et pour les bourses ?",
+      "skill": "aides",
+      "resultat": {
+        "statut": "reponse",
+        "texte": "Pour les bourses, il existe plusieurs types de soutiens financiers disponibles selon le contexte et le type de formation. \n\nPour l'Aide à la Mobilité Internationale (AMI), il s'agit d'un programme visant à aider à financer des études ou des stages internationaux. Les bourses proposées peuvent être sur critères sociaux ou une allocation spécifique, et sont gérées par le service des relations internationales de l'établissement. Les bénéficiaires sont sélectionnés dans la limite de leur contingent. La durée de l'aide est encadrée entre 1 et 10 mois consécutifs, avec un plafond cumulé sur les études. Il est important de vérifier la circulaire de l'année, l'éligibilité du diplôme, le calendrier et le montant auprès de l'établissement.\n\nPour les bourses régionales des formations sanitaires, sociales et paramédicales, ces bourses peuvent être gérées par les conseils régionaux. Les critères, montants, calendriers, pièces et règles de cumul dépendent de la région et du diplôme. Il est important de connaître la région où se déroule la formation et de consulter le portail régional et l'établissement pour obtenir des informations précises.\n\nEnfin, pour les aides spécifiques annuelles et ponctuelles du Crous, ces bourses peuvent être étudiées en cas de difficultés financières. Les critères, montants et modalités dépendent de la situation et des règles annuelles. Il est important de ne pas confondre aide ponctuelle et bourse sur critères sociaux, et de ne pas promettre un montant sans vérification.",
+        "sources": [
+          "Aide à la mobilité internationale (AMI) — Ministère chargé de l’Enseignement supérieur (vérifié le 2026-12-23) https://www.service-public.gouv.fr/particuliers/vosdroits/F380",
+          "Aides spécifiques annuelles et ponctuelles du Crous — Crous / Étudiant.gouv (vérifié le 2026-12-23) https://www.etudiant.gouv.fr/fr/aides-specifiques-ponctuelles-ou-annuelles",
+          "Bourses régionales des formations sanitaires, sociales et paramédicales — Étudiant.gouv / Régions (vérifié le 2026-12-23) https://www.etudiant.gouv.fr/fr/aides-des-regions-et-des-outre-mer-2006"
+        ],
+        "ids": [],
+        "action": null
+      },
+      "trace": [
+        {
+          "type": "noeud",
+          "nom": "garde_fous",
+          "refus": false
+        },
+        {
+          "type": "noeud",
+          "nom": "analyser"
+        },
+        {
+          "type": "llm",
+          "role": "analyse",
+          "essai": 1,
+          "ok": true,
+          "skill": "aides"
+        },
+        {
+          "type": "decision",
+          "nom": "changement_de_sujet",
+          "skill": "aides",
+          "question_abandonnee": "formations"
+        },
+        {
+          "type": "noeud",
+          "nom": "verifier",
+          "skill": "aides",
+          "question": null
+        },
+        {
+          "type": "noeud",
+          "nom": "executer",
+          "skill": "aides"
+        },
+        {
+          "type": "outil",
+          "nom": "rechercher_aides",
+          "essai": 1,
+          "ok": true,
+          "args": {
+            "question": "et pour les bourses ?",
+            "limite": 3,
+            "domaine": "aides"
+          }
+        },
+        {
+          "type": "llm",
+          "role": "redaction",
+          "ok": true
+        },
+        {
+          "type": "noeud",
+          "nom": "repondre",
+          "statut": "reponse"
+        },
+        {
+          "type": "fin",
+          "duree_s": 67.54
+        }
+      ]
+    }
+  ]
+}

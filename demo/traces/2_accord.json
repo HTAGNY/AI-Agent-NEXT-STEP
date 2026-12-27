@@ -1,0 +1,177 @@
+{
+  "titre": "Accord humain : rien n'est enregistré sans un « oui »",
+  "modele": "qwen2.5:3b",
+  "tours": [
+    {
+      "message": "Je suis en terminale à Toulouse et j'aime l'informatique, quelles formations ?",
+      "skill": "formations",
+      "resultat": {
+        "statut": "reponse",
+        "texte": "Bonjour,\n\nTu es en terminale générale à Toulouse et tu as une forte passion pour l'informatique. Tu cherches des formations pertinentes pour toi. \n\nJe peux te dire que le BUT d'informatique à Toulouse est une piste intéressante. Il est situé à Toulouse, en région Occitanie, ce qui correspond à ta région. Le niveau d'entrée est le bac, ce qui est conforme à ton profil. L'alternance est indiquée, ce qui pourrait être une option intéressante pour toi.\n\nIl est important de noter que ces informations sont basées sur le catalogue d'offres d'enseignement supérieur. Pour obtenir une confirmation définitive, il faudrait vérifier avec l'établissement concerné. \n\nIl serait utile de savoir plus sur les prérequis détaillés, l'admission, le calendrier et les frais. Ces informations ne sont pas disponibles dans les extraits que j'ai. \n\nEs-tu intéressé par cette formation et as-tu des questions sur les prérequis ou l'admission ?\n\nTu veux que je les enregistre dans ton suivi ?",
+        "sources": [
+          "https://dossierappel.parcoursup.fr/Candidat/carte"
+        ],
+        "ids": [
+          "but-info-toulouse"
+        ],
+        "action": {
+          "outil": "enregistrer_favoris",
+          "args": {
+            "session": "demo-2_accord",
+            "formation_ids": [
+              "but-info-toulouse"
+            ]
+          }
+        }
+      },
+      "trace": [
+        {
+          "type": "noeud",
+          "nom": "garde_fous",
+          "refus": false
+        },
+        {
+          "type": "noeud",
+          "nom": "analyser"
+        },
+        {
+          "type": "llm",
+          "role": "analyse",
+          "essai": 1,
+          "ok": true,
+          "skill": "parcours"
+        },
+        {
+          "type": "decision",
+          "nom": "contexte_extrait_du_message",
+          "champs": [
+            "niveau",
+            "centres_interet"
+          ]
+        },
+        {
+          "type": "decision",
+          "nom": "intention explicite prioritaire",
+          "skill_llm": "parcours",
+          "skill_texte": "formations"
+        },
+        {
+          "type": "decision",
+          "nom": "domaine_detecte",
+          "domaines": [
+            "informatique"
+          ]
+        },
+        {
+          "type": "noeud",
+          "nom": "verifier",
+          "skill": "formations",
+          "question": null
+        },
+        {
+          "type": "noeud",
+          "nom": "executer",
+          "skill": "formations"
+        },
+        {
+          "type": "outil",
+          "nom": "rechercher_formations",
+          "essai": 1,
+          "ok": true,
+          "args": {
+            "domaine": "informatique",
+            "session": "demo-2_accord",
+            "region": "Toulouse",
+            "niveau_entree": "bac",
+            "alternance": null,
+            "limite": 3
+          }
+        },
+        {
+          "type": "outil",
+          "nom": "rechercher_formations",
+          "essai": 1,
+          "ok": true,
+          "args": {
+            "domaine": "informatique",
+            "session": "demo-2_accord",
+            "region": "National",
+            "niveau_entree": "bac",
+            "alternance": null,
+            "limite": 3
+          }
+        },
+        {
+          "type": "outil",
+          "nom": "rechercher_aides",
+          "essai": 1,
+          "ok": true,
+          "args": {
+            "question": "Je suis en terminale à Toulouse et j'aime l'informatique, quelles formations ?",
+            "limite": 3,
+            "domaine": "formations"
+          }
+        },
+        {
+          "type": "llm",
+          "role": "redaction",
+          "ok": true
+        },
+        {
+          "type": "noeud",
+          "nom": "repondre",
+          "statut": "reponse"
+        },
+        {
+          "type": "fin",
+          "duree_s": 36.71
+        }
+      ]
+    },
+    {
+      "message": "oui",
+      "skill": "suivi",
+      "resultat": {
+        "statut": "reponse",
+        "texte": "C'est enregistré ✅ Tu as maintenant 1 formation(s) dans ton suivi.",
+        "sources": [],
+        "ids": [],
+        "action": null
+      },
+      "trace": [
+        {
+          "type": "noeud",
+          "nom": "garde_fous",
+          "refus": false
+        },
+        {
+          "type": "decision",
+          "nom": "approbation",
+          "reponse": "oui",
+          "outil": "enregistrer_favoris"
+        },
+        {
+          "type": "outil",
+          "nom": "enregistrer_favoris",
+          "essai": 1,
+          "ok": true,
+          "args": {
+            "session": "demo-2_accord",
+            "formation_ids": [
+              "but-info-toulouse"
+            ]
+          }
+        },
+        {
+          "type": "noeud",
+          "nom": "repondre",
+          "statut": "reponse"
+        },
+        {
+          "type": "fin",
+          "duree_s": 0.0
+        }
+      ]
+    }
+  ]
+}

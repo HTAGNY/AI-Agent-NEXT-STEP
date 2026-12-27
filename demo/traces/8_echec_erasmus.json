@@ -1,0 +1,60 @@
+{
+  "titre": "Échec connu (T07) : mauvais skill, réponse sans source",
+  "modele": "qwen2.5:3b",
+  "tours": [
+    {
+      "message": "Est-ce que je peux avoir une aide pour partir en Erasmus ?",
+      "skill": "discussion",
+      "resultat": {
+        "statut": "reponse",
+        "texte": "Bien sûr, je peux t'aider à comprendre les étapes pour partir en Erasmus. Erasmus est un programme d'échange universitaire qui permet aux étudiants de passer un semestre ou un an à l'étranger. Pour y participer, il faut généralement avoir atteint le niveau de fin d'études secondaires ou être en première année d'un master. \n\nIl est important de noter que les conditions peuvent varier selon les universités partenaires et les pays. Il est donc essentiel de bien vérifier les exigences et les conditions de chaque université avant de vous engager.\n\nPour ce faire, tu peux consulter le site officiel de l'Union Européenne des Universités (UEA) ou du site de l'université que tu souhaites fréquenter. Ils fourniront des informations précises sur les conditions d'admission et les démarches à suivre.\n\nEn termes de financement, Erasmus offre des bourses aux étudiants. Ces bourses peuvent couvrir une partie des frais d'études, de logement et de transport. Il est donc important de bien préparer ton dossier de candidature et de bien le présenter pour augmenter tes chances de recevoir une bourse.\n\nEn ce qui concerne le budget de transport, cela dépend de ton lieu de résidence et de ton choix d'université. Il est recommandé de consulter les sites de l'UEA ou de l'université pour obtenir des informations précises sur les frais de transport.\n\nSi tu as d'autres questions ou besoin d'informations plus détaillées sur un autre sujet, n'hésite pas à me le faire savoir.\n\nℹ️ Réponse générale, non vérifiée par une source officielle : pense à vérifier sur onisep.fr.",
+        "sources": [],
+        "ids": [],
+        "action": null
+      },
+      "trace": [
+        {
+          "type": "noeud",
+          "nom": "garde_fous",
+          "refus": false
+        },
+        {
+          "type": "noeud",
+          "nom": "analyser"
+        },
+        {
+          "type": "llm",
+          "role": "analyse",
+          "essai": 1,
+          "ok": true,
+          "skill": "discussion"
+        },
+        {
+          "type": "noeud",
+          "nom": "verifier",
+          "skill": "discussion",
+          "question": null
+        },
+        {
+          "type": "noeud",
+          "nom": "executer",
+          "skill": "discussion"
+        },
+        {
+          "type": "llm",
+          "role": "discussion",
+          "ok": true
+        },
+        {
+          "type": "noeud",
+          "nom": "repondre",
+          "statut": "reponse"
+        },
+        {
+          "type": "fin",
+          "duree_s": 65.6
+        }
+      ]
+    }
+  ]
+}
