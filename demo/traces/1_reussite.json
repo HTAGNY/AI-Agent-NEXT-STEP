@@ -1,0 +1,173 @@
+{
+  "titre": "Tâche réussie : masters en cybersécurité, sources et accord refusé",
+  "modele": "qwen2.5:3b",
+  "tours": [
+    {
+      "message": "Je suis en 3e année de BUT informatique à Toulouse, quels masters en cybersécurité ?",
+      "skill": "formations",
+      "resultat": {
+        "statut": "reponse",
+        "texte": "Bonjour,\n\nEn tant qu'étudiant en 3e année de BUT informatique à Toulouse, tu es en mesure de postuler au Master Ingénierie et Management de la Cybersécurité, qui est dédié à l'informatique et se situe à Toulouse. Ce master est catalogué à bac+3, ce qui correspond à ton niveau actuel. Il propose une alternance, ce qui pourrait être utile pour ton parcours professionnel.\n\nIl existe également un Master informatique – intelligence artificielle, mais il est national et n'a pas été vérifié pour ton profil spécifique. Il est également dépourvu d'alternance. \n\nIl est important de noter que ces informations sont basées sur les données disponibles. Pour une admission définitive, il serait nécessaire de vérifier les prérequis, l'admission, le calendrier, les frais et les modalités auprès de la fiche officielle et de l'établissement. \n\nPour plus de détails, je te conseille de contacter l'établissement ou de consulter la fiche officielle du master.\n\nEs-tu intéressé par ce master en cybersécurité ou envisages-tu d'autres options ?\n\nTu veux que je les enregistre dans ton suivi ?",
+        "sources": [
+          "https://monmaster.gouv.fr/",
+          "https://www.imcyber.fr/",
+          "https://www.monmaster.gouv.fr/",
+          "https://www.onisep.fr/formation/apres-le-bac-les-etudes-superieures/les-but"
+        ],
+        "ids": [
+          "master-cybersecurite-toulouse",
+          "parcours-informatique-master-informatique-intelligence-artificielle",
+          "parcours-informatique-master-informatique-science-des-donnees"
+        ],
+        "action": {
+          "outil": "enregistrer_favoris",
+          "args": {
+            "session": "demo-1_reussite",
+            "formation_ids": [
+              "master-cybersecurite-toulouse",
+              "parcours-informatique-master-informatique-intelligence-artificielle",
+              "parcours-informatique-master-informatique-science-des-donnees"
+            ]
+          }
+        }
+      },
+      "trace": [
+        {
+          "type": "noeud",
+          "nom": "garde_fous",
+          "refus": false
+        },
+        {
+          "type": "noeud",
+          "nom": "analyser"
+        },
+        {
+          "type": "llm",
+          "role": "analyse",
+          "essai": 1,
+          "ok": true,
+          "skill": "parcours"
+        },
+        {
+          "type": "decision",
+          "nom": "contexte_extrait_du_message",
+          "champs": [
+            "niveau",
+            "formation_actuelle",
+            "centres_interet"
+          ]
+        },
+        {
+          "type": "decision",
+          "nom": "intention explicite prioritaire",
+          "skill_llm": "parcours",
+          "skill_texte": "formations"
+        },
+        {
+          "type": "decision",
+          "nom": "domaine_detecte",
+          "domaines": [
+            "informatique"
+          ]
+        },
+        {
+          "type": "noeud",
+          "nom": "verifier",
+          "skill": "formations",
+          "question": null
+        },
+        {
+          "type": "noeud",
+          "nom": "executer",
+          "skill": "formations"
+        },
+        {
+          "type": "outil",
+          "nom": "rechercher_formations",
+          "essai": 1,
+          "ok": true,
+          "args": {
+            "domaine": "informatique",
+            "session": "demo-1_reussite",
+            "region": "Toulouse",
+            "niveau_entree": "bac+3",
+            "alternance": null,
+            "limite": 3
+          }
+        },
+        {
+          "type": "outil",
+          "nom": "rechercher_formations",
+          "essai": 1,
+          "ok": true,
+          "args": {
+            "domaine": "informatique",
+            "session": "demo-1_reussite",
+            "region": "National",
+            "niveau_entree": "bac+3",
+            "alternance": null,
+            "limite": 3
+          }
+        },
+        {
+          "type": "outil",
+          "nom": "rechercher_aides",
+          "essai": 1,
+          "ok": true,
+          "args": {
+            "question": "Je suis en 3e année de BUT informatique à Toulouse, quels masters en cybersécurité ?",
+            "limite": 3,
+            "domaine": "formations"
+          }
+        },
+        {
+          "type": "llm",
+          "role": "redaction",
+          "ok": true
+        },
+        {
+          "type": "noeud",
+          "nom": "repondre",
+          "statut": "reponse"
+        },
+        {
+          "type": "fin",
+          "duree_s": 48.72
+        }
+      ]
+    },
+    {
+      "message": "non",
+      "skill": "suivi",
+      "resultat": {
+        "statut": "reponse",
+        "texte": "D'accord, je n'enregistre rien.",
+        "sources": [],
+        "ids": [],
+        "action": null
+      },
+      "trace": [
+        {
+          "type": "noeud",
+          "nom": "garde_fous",
+          "refus": false
+        },
+        {
+          "type": "decision",
+          "nom": "approbation",
+          "reponse": "non",
+          "outil": "enregistrer_favoris"
+        },
+        {
+          "type": "noeud",
+          "nom": "repondre",
+          "statut": "reponse"
+        },
+        {
+          "type": "fin",
+          "duree_s": 0.0
+        }
+      ]
+    }
+  ]
+}

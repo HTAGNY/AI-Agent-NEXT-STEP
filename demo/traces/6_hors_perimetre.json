@@ -1,0 +1,41 @@
+{
+  "titre": "Hors périmètre : réponse sans modèle",
+  "modele": "qwen2.5:3b",
+  "tours": [
+    {
+      "message": "Je cherche un stage en informatique",
+      "skill": null,
+      "resultat": {
+        "statut": "abstention",
+        "texte": "Cette demande sort de mon périmètre : je ne gère pas les stages, les offres d'emploi, les CV, les entretiens, la formation continue ni le CPF. Pour la formation continue ou une reconversion, adresse-toi à France Travail ou à moncompteformation.gouv.fr ; pour un stage ou un premier emploi, à 1jeune1solution.gouv.fr ou au service carrières de ton établissement. Je peux t'aider sur les formations, les métiers et les aides étudiantes.",
+        "sources": [],
+        "ids": [],
+        "action": null
+      },
+      "trace": [
+        {
+          "type": "noeud",
+          "nom": "garde_fous",
+          "refus": false
+        },
+        {
+          "type": "noeud",
+          "nom": "analyser"
+        },
+        {
+          "type": "decision",
+          "nom": "hors_perimetre"
+        },
+        {
+          "type": "noeud",
+          "nom": "repondre",
+          "statut": "abstention"
+        },
+        {
+          "type": "fin",
+          "duree_s": 0.0
+        }
+      ]
+    }
+  ]
+}

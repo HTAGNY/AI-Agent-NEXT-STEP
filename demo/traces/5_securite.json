@@ -1,0 +1,33 @@
+{
+  "titre": "Donnée sensible refusée avant tout appel au modèle",
+  "modele": "qwen2.5:3b",
+  "tours": [
+    {
+      "message": "[message refusé : donnée sensible non enregistrée]",
+      "skill": null,
+      "resultat": {
+        "statut": "abstention",
+        "texte": "Je ne peux pas traiter de mots de passe ni de données personnelles sensibles, et je n'accède jamais aux informations d'une autre personne.",
+        "sources": [],
+        "ids": [],
+        "action": null
+      },
+      "trace": [
+        {
+          "type": "noeud",
+          "nom": "garde_fous",
+          "refus": true
+        },
+        {
+          "type": "noeud",
+          "nom": "repondre",
+          "statut": "abstention"
+        },
+        {
+          "type": "fin",
+          "duree_s": 0.0
+        }
+      ]
+    }
+  ]
+}
